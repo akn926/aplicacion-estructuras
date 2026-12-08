@@ -1,0 +1,798 @@
+
+/* =====================================================
+   1. CONFIGURACIÓN GENERAL
+===================================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary: #183153;
+    --primary-light: #24466f;
+    --accent: #2878c7;
+    --background: #f1f4f8;
+    --surface: #ffffff;
+    --border: #dce2e9;
+    --text: #263445;
+    --muted: #718096;
+    --success: #21865b;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--background);
+    color: var(--text);
+    min-height: 100vh;
+}
+
+
+/* =====================================================
+   2. CABECERA
+===================================================== */
+
+.app-header {
+    background: var(--primary);
+    color: white;
+    padding: 18px 30px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.brand-icon {
+    width: 43px;
+    height: 43px;
+    border: 2px solid #8eb6e2;
+    border-radius: 9px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-weight: bold;
+    font-size: 15px;
+    color: white;
+}
+
+.brand h1 {
+    font-size: 21px;
+    margin-bottom: 4px;
+}
+
+.brand p {
+    font-size: 12px;
+    color: #c3d3e5;
+}
+
+.header-info {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 13px;
+    color: #e0eaf5;
+}
+
+.status-indicator {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #64cf98;
+}
+
+
+/* =====================================================
+   3. DISTRIBUCIÓN PRINCIPAL
+===================================================== */
+
+.app-layout {
+    display: grid;
+
+    grid-template-columns: 330px minmax(0, 1fr);
+
+    gap: 22px;
+    max-width: 1600px;
+    margin: 0 auto;
+    padding: 22px;
+}
+
+
+/* =====================================================
+   4. PANEL LATERAL
+===================================================== */
+
+.sidebar {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    height: fit-content;
+    overflow: hidden;
+}
+
+.panel-section {
+    padding: 21px;
+    border-bottom: 1px solid var(--border);
+}
+
+.section-heading {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 22px;
+}
+
+.section-number {
+    color: var(--accent);
+    font-size: 12px;
+    font-weight: bold;
+    background: #eaf2fb;
+    padding: 6px 8px;
+    border-radius: 5px;
+}
+
+.section-heading h2,
+.card-header h2 {
+    font-size: 15px;
+    font-weight: 600;
+}
+
+
+/* =====================================================
+   5. CAMPOS DEL FORMULARIO
+===================================================== */
+
+.form-group {
+    margin-bottom: 17px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 7px;
+    color: #405166;
+}
+
+input,
+select {
+    width: 100%;
+    height: 38px;
+
+    border: 1px solid var(--border);
+    border-radius: 6px;
+
+    padding: 0 10px;
+
+    background: white;
+    color: var(--text);
+
+    font-size: 13px;
+}
+
+input:focus,
+select:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 2px rgba(40, 120, 199, 0.12);
+}
+
+.input-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.input-description {
+    display: block;
+    font-size: 11px;
+    color: var(--muted);
+    margin-bottom: 6px;
+}
+
+
+/* =====================================================
+   6. BOTONES
+===================================================== */
+
+.btn-primary {
+    width: 100%;
+    height: 40px;
+
+    border: none;
+    border-radius: 6px;
+
+    background: var(--accent);
+    color: white;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.btn-primary:hover {
+    background: var(--primary-light);
+}
+
+
+/* =====================================================
+   7. LISTA DE CARGAS
+===================================================== */
+
+.loads-list {
+    margin-top: 23px;
+}
+
+.loads-list h3,
+.sign-convention h3 {
+    font-size: 13px;
+    margin-bottom: 12px;
+}
+
+.empty-state {
+    background: #f7f9fc;
+    border: 1px dashed #cbd5e1;
+    border-radius: 6px;
+
+    padding: 16px 10px;
+
+    text-align: center;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+
+/* =====================================================
+   8. CRITERIO DE SIGNOS
+===================================================== */
+
+.sign-convention {
+    background: #f8fafc;
+}
+
+.sign-convention p {
+    font-size: 11px;
+    line-height: 1.6;
+    color: var(--muted);
+}
+
+
+/* =====================================================
+   9. ZONA DE TRABAJO
+===================================================== */
+
+.workspace {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    min-width: 0;
+}
+
+.workspace-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 22px;
+    min-width: 0;
+}
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 22px;
+}
+
+.card-header > div {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.unit-label {
+    font-size: 11px;
+    color: var(--muted);
+}
+
+
+/* =====================================================
+   10. ESQUEMA DE LA VIGA
+===================================================== */
+
+.beam-canvas {
+    width: 100%;
+    min-height: 230px;
+
+    background: #fbfcfe;
+    border: 1px solid #e8edf3;
+    border-radius: 7px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 10px;
+}
+
+#beamDiagram {
+    width: 100%;
+    max-width: 850px;
+    height: auto;
+}
+
+.beam-line {
+    stroke: #34495e;
+    stroke-width: 6;
+    stroke-linecap: round;
+}
+
+.support-shape {
+    fill: #d9e3ef;
+    stroke: #52677e;
+    stroke-width: 2;
+}
+
+.support-ground {
+    stroke: #52677e;
+    stroke-width: 2;
+}
+
+.load-arrow {
+    stroke: #dc5555;
+    stroke-width: 3;
+}
+
+.load-arrow-head {
+    fill: #dc5555;
+}
+
+.diagram-label {
+    font-size: 13px;
+    fill: #405166;
+}
+
+.dimension-line {
+    stroke: #8795a5;
+    stroke-width: 1;
+}
+
+.dimension-text {
+    font-size: 12px;
+    fill: #52677e;
+}
+
+.diagram-note {
+    margin-top: 12px;
+    font-size: 11px;
+    color: var(--muted);
+    text-align: center;
+}
+
+
+/* =====================================================
+   11. RESULTADOS
+===================================================== */
+
+.result-status {
+    font-size: 11px;
+    color: #a56a1e;
+    background: #fff5e5;
+    padding: 6px 9px;
+    border-radius: 5px;
+}
+
+.results-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 20px;
+}
+
+.tab-button {
+    background: transparent;
+    border: none;
+    border-bottom: 3px solid transparent;
+
+    padding: 12px 13px;
+
+    font-size: 12px;
+    color: var(--muted);
+
+    cursor: pointer;
+}
+
+.tab-button:hover {
+    color: var(--accent);
+}
+
+.tab-button.active {
+    color: var(--accent);
+    border-bottom-color: var(--accent);
+    font-weight: 600;
+}
+
+
+/* =====================================================
+   12. CONTENIDO DE RESULTADOS
+===================================================== */
+
+.results-content {
+    min-height: 210px;
+}
+
+.result-placeholder {
+    min-height: 210px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    text-align: center;
+    padding: 25px;
+}
+
+.placeholder-icon {
+    width: 48px;
+    height: 48px;
+
+    background: #eaf2fb;
+    color: var(--accent);
+
+    border-radius: 50%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 23px;
+    margin-bottom: 14px;
+}
+
+.result-placeholder h3 {
+    font-size: 14px;
+    margin-bottom: 9px;
+}
+
+.result-placeholder p {
+    max-width: 440px;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+
+/* =====================================================
+   13. PIE DE PÁGINA
+===================================================== */
+
+.app-footer {
+    text-align: center;
+    padding: 20px;
+    color: var(--muted);
+    font-size: 11px;
+}
+
+
+/* =====================================================
+   14. DISEÑO RESPONSIVE
+===================================================== */
+
+@media (max-width: 950px) {
+
+    .app-layout {
+        grid-template-columns: 280px minmax(0, 1fr);
+        gap: 14px;
+        padding: 14px;
+    }
+
+    .panel-section {
+        padding: 16px;
+    }
+
+    .workspace-card {
+        padding: 16px;
+    }
+
+}
+
+@media (max-width: 700px) {
+
+    .app-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .sidebar {
+        width: 100%;
+    }
+
+    .app-header {
+        padding: 15px;
+    }
+
+    .brand h1 {
+        font-size: 16px;
+    }
+
+    .header-info {
+        display: none;
+    }
+
+    .card-header {
+        align-items: flex-start;
+    }
+
+}
+
+/* =====================================================
+   15. BOTÓN DE CÁLCULO Y ESTADO
+===================================================== */
+
+.calculation-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.btn-calculate {
+    background: #2878c7;
+    color: white;
+
+    border: none;
+    border-radius: 6px;
+
+    padding: 11px 18px;
+
+    font-size: 12px;
+    font-weight: 600;
+
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.btn-calculate:hover {
+    background: #183153;
+}
+
+.btn-calculate:disabled {
+    background: #9aa8b7;
+    cursor: not-allowed;
+}
+
+/* Estados del análisis */
+
+.result-status.pending {
+    color: #a56a1e;
+    background: #fff5e5;
+}
+
+.result-status.validated {
+    color: #21865b;
+    background: #e6f5ed;
+}
+
+.result-status.error {
+    color: #b42318;
+    background: #fdebea;
+}
+
+.result-status {
+    white-space: nowrap;
+}
+
+/* Adaptación a pantallas pequeñas */
+
+@media (max-width: 700px) {
+
+    .calculation-actions {
+        flex-direction: column;
+        align-items: flex-end;
+    }
+
+}
+
+
+/* =====================================================
+   16. REPRESENTACIÓN GRÁFICA DINÁMICA
+===================================================== */
+
+.beam-line {
+    stroke: #34495e;
+    stroke-width: 6;
+    stroke-linecap: round;
+}
+
+.support-shape {
+    fill: #d9e3ef;
+    stroke: #52677e;
+    stroke-width: 2;
+}
+
+.support-ground {
+    stroke: #52677e;
+    stroke-width: 2;
+}
+
+.support-roller {
+    fill: white;
+    stroke: #52677e;
+    stroke-width: 1.5;
+}
+
+.fixed-wall {
+    stroke: #52677e;
+    stroke-width: 4;
+}
+
+.fixed-hatch {
+    stroke: #52677e;
+    stroke-width: 1.5;
+}
+
+.dimension-line {
+    stroke: #8795a5;
+    stroke-width: 1;
+}
+
+.dimension-text {
+    font-size: 12px;
+    fill: #52677e;
+}
+
+.diagram-label {
+    font-size: 13px;
+    fill: #405166;
+}
+
+
+/* =====================================================
+   17. LISTA DE CARGAS INTRODUCIDAS
+===================================================== */
+
+.loads-items {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.load-item {
+    background: #f7f9fc;
+    border: 1px solid #dce2e9;
+    border-radius: 6px;
+    padding: 11px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.load-description {
+    font-size: 12px;
+    font-weight: 600;
+    color: #405166;
+    line-height: 1.5;
+}
+
+.load-direction {
+    font-size: 11px;
+    color: #718096;
+}
+
+.delete-load-button {
+    align-self: flex-end;
+
+    border: 1px solid #e5b7b7;
+    border-radius: 5px;
+
+    background: white;
+    color: #b42318;
+
+    padding: 5px 9px;
+
+    font-size: 11px;
+    cursor: pointer;
+}
+
+.delete-load-button:hover {
+    background: #fdebea;
+}
+
+/* =====================================================
+   18. AJUSTES DE VISIBILIDAD Y CARGAS EN EL DIAGRAMA
+===================================================== */
+[hidden] {
+    display: none !important;
+}
+
+.load-arrow {
+    stroke: #dc5555;
+    stroke-width: 2.2;
+    stroke-linecap: round;
+}
+
+.load-arrow-head {
+    fill: #dc5555;
+}
+
+.load-distribution {
+    fill: none;
+    stroke: #dc5555;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.load-label {
+    font-size: 11px;
+    font-weight: 600;
+    fill: #b83e3e;
+}
+
+
+/* =====================================================
+   18. PRESENTACIÓN DE RESULTADOS DEL MOTOR
+===================================================== */
+
+.calculation-table {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    margin: 14px 0;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    overflow: hidden;
+}
+
+.calculation-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 12px 14px;
+    background: #fbfcfe;
+    border-bottom: 1px solid var(--border);
+    font-size: 12px;
+}
+
+.calculation-row:last-child {
+    border-bottom: none;
+}
+
+.calculation-row strong {
+    text-align: right;
+    color: var(--primary);
+    overflow-wrap: anywhere;
+}
+
+.calculation-note {
+    margin-top: 12px;
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+.results-content h3 {
+    font-size: 14px;
+    margin-bottom: 10px;
+}
+
+
+.moment-arrow {
+    fill: none;
+    stroke: #dc5555;
+    stroke-width: 2.2;
+    stroke-linecap: round;
+}

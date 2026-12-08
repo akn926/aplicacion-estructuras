@@ -1,0 +1,787 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Structural Beam Analyzer</title>
+
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+
+    <!-- CABECERA -->
+    <header class="app-header">
+
+        <div class="brand">
+            <div class="brand-icon">SB</div>
+
+            <div>
+                <h1>Structural Beam Analyzer</h1>
+                <p>Análisis de vigas</p>
+            </div>
+        </div>
+
+        <div class="header-info">
+            <span class="status-indicator"></span>
+            <span>Unidades SI</span>
+        </div>
+
+    </header>
+
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main class="app-layout">
+
+        <!-- PANEL LATERAL IZQUIERDO -->
+        <aside class="sidebar">
+
+            <!-- CONFIGURACIÓN DE LA VIGA -->
+            <section class="panel-section">
+
+                <div class="section-heading">
+                    <span class="section-number">01</span>
+                    <h2>Configuración de viga</h2>
+                </div>
+
+                <div class="form-group">
+                    <label for="beamType">Tipo de estructura</label>
+
+                    <select id="beamType">
+                        <option value="simply-supported">Viga biapoyada</option>
+                        <option value="cantilever">Viga en voladizo</option>
+                        <option value="overhang-one">Biapoyada con un voladizo</option>
+                        <option value="overhang-two">Biapoyada con dos voladizos</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="beamLength">Longitud total (m)</label>
+
+                    <input
+                        type="number"
+                        id="beamLength"
+                        value="6"
+                        min="0.1"
+                        step="0.1"
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label>Posición de los apoyos</label>
+
+                    <div class="input-row">
+                        <div>
+                            <span class="input-description">Apoyo A (m)</span>
+                            <input type="number" id="supportA" value="0" step="0.1">
+                        </div>
+
+                        <div>
+                            <span class="input-description">Apoyo B (m)</span>
+                            <input type="number" id="supportB" value="6" step="0.1">
+                        </div>
+                    </div>
+                </div>
+
+            </section>
+
+
+            <!-- INTRODUCCIÓN DE CARGAS -->
+            <section class="panel-section">
+
+                <div class="section-heading">
+                    <span class="section-number">02</span>
+                    <h2>Definición de cargas</h2>
+                </div>
+
+
+                <!-- SELECCIÓN DEL TIPO DE CARGA -->
+
+                <div class="form-group">
+
+                    <label for="loadType">Tipo de carga</label>
+
+                    <select id="loadType">
+
+                        <option value="point">Carga puntual</option>
+
+                        <option value="uniform">
+                            Carga distribuida uniforme
+                        </option>
+
+                        <option value="triangular">
+                            Carga triangular
+                        </option>
+
+                        <option value="trapezoidal">
+                            Carga trapezoidal
+                        </option>
+
+                        <option value="moment">
+                            Momento concentrado
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- ================================================
+                    CARGA PUNTUAL
+                ================================================ -->
+
+                <div class="load-fields" data-load-type="point">
+
+                    <div class="form-group">
+
+                        <label for="pointMagnitude">
+                            Magnitud (kN)
+                        </label>
+
+                        <input
+                            type="number"
+                            id="pointMagnitude"
+                            value="10"
+                            min="0"
+                            step="0.1"
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="pointPosition">
+                            Posición (m)
+                        </label>
+
+                        <input
+                            type="number"
+                            id="pointPosition"
+                            value="2"
+                            min="0"
+                            step="0.1"
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="pointDirection">
+                            Sentido de la carga
+                        </label>
+
+                        <select id="pointDirection">
+
+                            <option value="down">Hacia abajo</option>
+
+                            <option value="up">Hacia arriba</option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+
+                <!-- ================================================
+                    CARGA DISTRIBUIDA UNIFORME
+                ================================================ -->
+
+                <div class="load-fields" data-load-type="uniform" hidden>
+
+                    <div class="form-group">
+
+                        <label for="uniformMagnitude">
+                            Intensidad (kN/m)
+                        </label>
+
+                        <input
+                            type="number"
+                            id="uniformMagnitude"
+                            value="5"
+                            min="0"
+                            step="0.1"
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label>Tramo de aplicación (m)</label>
+
+                        <div class="input-row">
+
+                            <div>
+
+                                <span class="input-description">
+                                    Posición inicial
+                                </span>
+
+                                <input
+                                    type="number"
+                                    id="uniformStart"
+                                    value="0"
+                                    min="0"
+                                    step="0.1"
+                                >
+
+                            </div>
+
+                            <div>
+
+                                <span class="input-description">
+                                    Posición final
+                                </span>
+
+                                <input
+                                    type="number"
+                                    id="uniformEnd"
+                                    value="6"
+                                    min="0"
+                                    step="0.1"
+                                >
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="uniformDirection">
+                            Sentido de la carga
+                        </label>
+
+                        <select id="uniformDirection">
+
+                            <option value="down">Hacia abajo</option>
+
+                            <option value="up">Hacia arriba</option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+
+                <!-- ================================================
+                    CARGA TRIANGULAR
+                ================================================ -->
+
+                <div class="load-fields" data-load-type="triangular" hidden>
+
+                    <div class="form-group">
+
+                        <label for="triangularMagnitude">
+                            Intensidad máxima (kN/m)
+                        </label>
+
+                        <input
+                            type="number"
+                            id="triangularMagnitude"
+                            value="6"
+                            min="0"
+                            step="0.1"
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label>Tramo de aplicación (m)</label>
+
+                        <div class="input-row">
+
+                            <div>
+
+                                <span class="input-description">
+                                    Posición inicial
+                                </span>
+
+                                <input
+                                    type="number"
+                                    id="triangularStart"
+                                    value="0"
+                                    min="0"
+                                    step="0.1"
+                                >
+
+                            </div>
+
+                            <div>
+
+                                <span class="input-description">
+                                    Posición final
+                                </span>
+
+                                <input
+                                    type="number"
+                                    id="triangularEnd"
+                                    value="6"
+                                    min="0"
+                                    step="0.1"
+                                >
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="triangularOrientation">
+                            Orientación de la distribución
+                        </label>
+
+                        <select id="triangularOrientation">
+
+                            <option value="max-at-end">
+                                Intensidad máxima al final
+                            </option>
+
+                            <option value="max-at-start">
+                                Intensidad máxima al inicio
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="triangularDirection">
+                            Sentido de la carga
+                        </label>
+
+                        <select id="triangularDirection">
+
+                            <option value="down">Hacia abajo</option>
+
+                            <option value="up">Hacia arriba</option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+
+                <!-- ================================================
+                    CARGA TRAPEZOIDAL
+                ================================================ -->
+
+                <div class="load-fields" data-load-type="trapezoidal" hidden>
+
+                    <div class="form-group">
+
+                        <label>Intensidades (kN/m)</label>
+
+                        <div class="input-row">
+
+                            <div>
+
+                                <span class="input-description">
+                                    Intensidad inicial
+                                </span>
+
+                                <input
+                                    type="number"
+                                    id="trapezoidalStartMagnitude"
+                                    value="3"
+                                    min="0"
+                                    step="0.1"
+                                >
+
+                            </div>
+
+                            <div>
+
+                                <span class="input-description">
+                                    Intensidad final
+                                </span>
+
+                                <input
+                                    type="number"
+                                    id="trapezoidalEndMagnitude"
+                                    value="6"
+                                    min="0"
+                                    step="0.1"
+                                >
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label>Tramo de aplicación (m)</label>
+
+                        <div class="input-row">
+
+                            <div>
+
+                                <span class="input-description">
+                                    Posición inicial
+                                </span>
+
+                                <input
+                                    type="number"
+                                    id="trapezoidalStart"
+                                    value="0"
+                                    min="0"
+                                    step="0.1"
+                                >
+
+                            </div>
+
+                            <div>
+
+                                <span class="input-description">
+                                    Posición final
+                                </span>
+
+                                <input
+                                    type="number"
+                                    id="trapezoidalEnd"
+                                    value="6"
+                                    min="0"
+                                    step="0.1"
+                                >
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="trapezoidalDirection">
+                            Sentido de la carga
+                        </label>
+
+                        <select id="trapezoidalDirection">
+
+                            <option value="down">Hacia abajo</option>
+
+                            <option value="up">Hacia arriba</option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+
+                <!-- ================================================
+                    MOMENTO CONCENTRADO
+                ================================================ -->
+
+                <div class="load-fields" data-load-type="moment" hidden>
+
+                    <div class="form-group">
+                        <label for="momentMagnitude">Magnitud (kN·m)</label>
+                        <input
+                            type="number"
+                            id="momentMagnitude"
+                            value="10"
+                            min="0"
+                            step="0.1"
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="momentPosition">Posición (m)</label>
+                        <input
+                            type="number"
+                            id="momentPosition"
+                            value="5"
+                            min="0"
+                            step="0.1"
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="momentDirection">Sentido del momento</label>
+                        <select id="momentDirection">
+                            <option value="clockwise">Horario</option>
+                            <option value="counterclockwise">Antihorario</option>
+                        </select>
+                    </div>
+
+                </div>
+
+
+                <!-- BOTÓN PARA AÑADIR CARGAS -->
+
+                <button class="btn-primary" id="addLoadButton">
+                    + Añadir carga
+                </button>
+
+
+                <!-- LISTA DE CARGAS INTRODUCIDAS -->
+
+                <div class="loads-list">
+
+                    <h3>Cargas introducidas</h3>
+
+                    <div id="loadsContainer" class="empty-state">
+
+                        No hay cargas adicionales.
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- CRITERIO DE SIGNOS -->
+            <section class="panel-section sign-convention">
+
+                <h3>Criterio de signos</h3>
+
+                <p>
+                    El criterio de signos se definirá de acuerdo
+                    con las convenciones utilizadas en la asignatura.
+                </p>
+
+            </section>
+
+        </aside>
+
+
+        <!-- ZONA PRINCIPAL -->
+        <section class="workspace">
+
+            <!-- ESQUEMA DE LA VIGA -->
+            <section class="workspace-card beam-card">
+
+                <div class="card-header">
+                    <div>
+                        <span class="section-number">03</span>
+                        <h2>Diagrama de cuerpo libre</h2>
+                    </div>
+
+                    <span class="unit-label">Dimensiones en m</span>
+                </div>
+
+                <div class="beam-canvas" id="beamCanvas">
+
+                    <svg
+                        id="beamDiagram"
+                        viewBox="0 0 800 220"
+                        role="img"
+                        aria-label="Esquema dinámico de la viga con apoyos y cargas"
+                    >
+
+                        <!-- VIGA -->
+                        <line
+                            x1="100" y1="100"
+                            x2="700" y2="100"
+                            class="beam-line"
+                        />
+
+                        <!-- APOYO A -->
+                        <polygon
+                            points="100,100 82,130 118,130"
+                            class="support-shape"
+                        />
+
+                        <line x1="76" y1="132" x2="124" y2="132"
+                              class="support-ground"/>
+
+                        <!-- APOYO B -->
+                        <polygon
+                            points="700,100 682,130 718,130"
+                            class="support-shape"
+                        />
+
+                        <line x1="676" y1="132" x2="724" y2="132"
+                              class="support-ground"/>
+
+                        <!-- CARGA PUNTUAL -->
+                        <line
+                            x1="300" y1="25"
+                            x2="300" y2="88"
+                            class="load-arrow"
+                        />
+
+                        <polygon
+                            points="293,80 307,80 300,94"
+                            class="load-arrow-head"
+                        />
+
+                        <text x="315" y="35" class="diagram-label">
+                            10 kN
+                        </text>
+
+                        <!-- COTAS -->
+                        <line x1="100" y1="165" x2="700" y2="165"
+                              class="dimension-line"/>
+
+                        <line x1="100" y1="157" x2="100" y2="173"
+                              class="dimension-line"/>
+
+                        <line x1="700" y1="157" x2="700" y2="173"
+                              class="dimension-line"/>
+
+                        <text x="400" y="185" text-anchor="middle"
+                              class="dimension-text">
+                            L = 6 m
+                        </text>
+
+                        <text x="100" y="150" text-anchor="middle"
+                              class="diagram-label">
+                            A
+                        </text>
+
+                        <text x="700" y="150" text-anchor="middle"
+                              class="diagram-label">
+                            B
+                        </text>
+
+                        <text x="300" y="115" text-anchor="middle"
+                              class="diagram-label">
+                            x = 2 m
+                        </text>
+
+                    </svg>
+
+                </div>
+
+                <p class="diagram-note">
+                    Diagrama de cuerpo libre de la viga con apoyos y cargas.
+                    La representación se actualizará automáticamente al definir la estructura.
+                </p>
+
+            </section>
+
+
+            <!-- RESULTADOS -->
+            <section class="workspace-card results-card">
+
+                <div class="card-header">
+                    <div>
+                        <span class="section-number">04</span>
+                        <h2>Resultados del análisis</h2>
+                    </div>
+
+                    <div class="calculation-actions">
+
+                        <span id="calculationStatus" class="result-status">
+                            Pendiente de cálculo
+                        </span>
+
+                        <button id="calculateButton" class="btn-calculate">
+                            Calcular esfuerzos
+                        </button>
+
+                    </div>
+                </div>
+
+                <!-- PESTAÑAS -->
+                <nav class="results-tabs">
+
+                    <button class="tab-button active" data-tab="reactions">
+                        Reacciones
+                    </button>
+
+                    <button class="tab-button" data-tab="equilibrium">
+                        Equilibrio
+                    </button>
+
+                    <button class="tab-button" data-tab="shear">
+                        Cortante V(x)
+                    </button>
+
+                    <button class="tab-button" data-tab="moment">
+                        Momento M(x)
+                    </button>
+
+                    <button class="tab-button" data-tab="equations">
+                        Ecuaciones
+                    </button>
+
+                </nav>
+
+
+                <!-- CONTENIDO INICIAL -->
+                <div class="results-content" id="resultsContent">
+
+                    <div class="result-placeholder">
+
+                        <div class="placeholder-icon">Σ</div>
+
+                        <h3>Resultados estructurales</h3>
+
+                        <p>
+                            Configura la viga e introduce sus cargas.
+                            Aquí aparecerán las reacciones, comprobaciones
+                            de equilibrio, ecuaciones y diagramas de esfuerzos.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+        </section>
+
+    </main>
+
+
+    <!-- PIE DE PÁGINA -->
+    <footer class="app-footer">
+
+        <p>
+            Mecánica y Resistencia de Materiales I ·
+            Curso 2026-27
+        </p>
+
+    </footer>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script src="js/cargas.js"></script>
+    <script src="js/beam-diagram.js"></script>
+
+    <!-- VALIDACIÓN Y MODELO DE CARGAS -->
+    <script src="js/calculation/validation.js"></script>
+    <script src="js/calculation/load-model.js"></script>
+
+    <!-- SOLVERS -->
+    <script src="js/calculation/solvers/simply-supported.js"></script>
+    <script src="js/calculation/solvers/cantilever.js"></script>
+    <script src="js/calculation/solvers/overhang-one.js"></script>
+
+    <!-- CÁLCULO ESTRUCTURAL -->
+    <script src="js/calculation/reactions.js"></script>
+    <script src="js/calculation/internal-forces.js"></script>
+    <script src="js/calculation/extrema.js"></script>
+
+    <!-- PRESENTACIÓN Y CONTROL -->
+    <script src="js/calculation/results.js"></script>
+    <script src="js/main.js"></script>
+
+</body>
+</html>
