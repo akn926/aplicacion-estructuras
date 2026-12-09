@@ -1,0 +1,265 @@
+
+/* =====================================================
+   1. CONFIGURACIÓN GENERAL
+===================================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f1f4f8;
+    color: #263445;
+    min-height: 100vh;
+
+    display: flex;
+    flex-direction: column;
+}
+
+
+/* =====================================================
+   2. CABECERA
+===================================================== */
+
+.home-header {
+    background: #183153;
+    color: white;
+    padding: 20px 35px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.brand-icon {
+    width: 45px;
+    height: 45px;
+    border: 2px solid #8eb6e2;
+    border-radius: 9px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-weight: bold;
+    font-size: 15px;
+}
+
+.brand h1 {
+    font-size: 21px;
+    margin-bottom: 4px;
+}
+
+.brand p {
+    font-size: 12px;
+    color: #c3d3e5;
+}
+
+.header-label {
+    font-size: 11px;
+    color: #c3d3e5;
+    letter-spacing: 1px;
+}
+
+
+/* =====================================================
+   3. CONTENIDO PRINCIPAL
+===================================================== */
+
+.home-main {
+    flex: 1;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 40px 20px;
+}
+
+.welcome-card {
+    width: 100%;
+    max-width: 850px;
+
+    background: white;
+    border: 1px solid #dce2e9;
+    border-radius: 12px;
+
+    padding: 65px 70px;
+
+    text-align: center;
+
+    box-shadow: 0 8px 30px rgba(24, 49, 83, 0.07);
+}
+
+
+/* =====================================================
+   4. TEXTOS DE BIENVENIDA
+===================================================== */
+
+.welcome-tag {
+    display: inline-block;
+
+    background: #eaf2fb;
+    color: #2878c7;
+
+    padding: 8px 13px;
+    border-radius: 5px;
+
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 1px;
+
+    margin-bottom: 28px;
+}
+
+.welcome-card h2 {
+    font-size: 38px;
+    color: #183153;
+    margin-bottom: 15px;
+}
+
+.welcome-card h3 {
+    font-size: 19px;
+    font-weight: 500;
+    margin-bottom: 18px;
+}
+
+.welcome-card > p {
+    max-width: 600px;
+    margin: 0 auto;
+
+    color: #718096;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+
+/* =====================================================
+   5. BOTÓN DE INICIO
+===================================================== */
+
+.start-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+
+    margin-top: 35px;
+    padding: 15px 32px;
+
+    background: #2878c7;
+    color: white;
+
+    text-decoration: none;
+    border-radius: 6px;
+
+    font-size: 14px;
+    font-weight: bold;
+
+    transition: background 0.2s, transform 0.2s;
+}
+
+.start-button:hover {
+    background: #183153;
+    transform: translateY(-2px);
+}
+
+.start-button span {
+    font-size: 20px;
+}
+
+
+/* =====================================================
+   6. CARACTERÍSTICAS
+===================================================== */
+
+.welcome-features {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 15px;
+
+    margin-top: 55px;
+    padding-top: 28px;
+
+    border-top: 1px solid #e5eaf0;
+}
+
+.feature {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 9px;
+
+    font-size: 11px;
+    color: #52677e;
+}
+
+.feature-number {
+    color: #2878c7;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+
+/* =====================================================
+   7. PIE DE PÁGINA
+===================================================== */
+
+.home-footer {
+    text-align: center;
+    padding: 22px;
+
+    background: white;
+    border-top: 1px solid #dce2e9;
+
+    color: #718096;
+    font-size: 11px;
+}
+
+
+/* =====================================================
+   8. DISEÑO RESPONSIVE
+===================================================== */
+
+@media (max-width: 650px) {
+
+    .home-header {
+        padding: 15px;
+    }
+
+    .brand h1 {
+        font-size: 16px;
+    }
+
+    .header-label {
+        display: none;
+    }
+
+    .welcome-card {
+        padding: 40px 22px;
+    }
+
+    .welcome-card h2 {
+        font-size: 30px;
+    }
+
+    .welcome-card h3 {
+        font-size: 16px;
+    }
+
+    .welcome-features {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+}
